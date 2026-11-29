@@ -356,6 +356,8 @@ async fn cancel_stops_a_rewrite_on_its_way() {
         d.wayland.showed(|s| matches!(s, OverlayState::Flash { message } if message.starts_with("Rewriting")))
     })
     .await;
+    // The overlay flashes before the request is out: cancelling sooner would never send it.
+    wait_until(|| server.rewrites_read() == 1).await;
     assert_eq!(d.run(Request::Cancel).await.message, "cancelled the rewrite");
     server.set_stalled(false);
     wait_until(|| !server.rewrite_requests().is_empty()).await;
