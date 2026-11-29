@@ -107,6 +107,7 @@ struct State {
     history: Vec<HistoryRow>,
     history_requests: Vec<String>,
     rewrites: VecDeque<Result<String, ApiError>>,
+    rewrites_read: usize,
     rewrite_requests: Vec<RewriteRequest>,
     hellos: Vec<HelloMsg>,
     settings: Option<serde_json::Value>,
@@ -272,6 +273,12 @@ impl FakeServer {
 
     pub fn rewrite_requests(&self) -> Vec<RewriteRequest> {
         self.inner.state().rewrite_requests.clone()
+    }
+
+    /// `POST /api/rewrite`s read in full, stalled or not: `rewrite_requests` lists one only once
+    /// it is answered.
+    pub fn rewrites_read(&self) -> usize {
+        self.inner.state().rewrites_read
     }
 
     /// The path and query of every `GET /api/history`.
@@ -757,6 +764,7 @@ async fn history<S: AsyncRead + AsyncWrite + Unpin>(inner: &Inner, mut stream: S
 
 async fn rewrite<S: AsyncRead + AsyncWrite + Unpin>(inner: &Inner, mut stream: S) {
     let Some((_, body)) = read_request(&mut stream).await else { return };
+    inner.state().rewrites_read += 1;
     while inner.state().stalled {
         tokio::time::sleep(Duration::from_millis(10)).await;
     }
