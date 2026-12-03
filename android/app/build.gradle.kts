@@ -1,5 +1,5 @@
 plugins {
-    id("com.android.application") version "9.5.1"
+    id("com.android.application") version "9.5.3"
 }
 
 val workspace: Directory = rootProject.layout.projectDirectory.dir("..")
