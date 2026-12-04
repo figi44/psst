@@ -20,7 +20,7 @@ wayland-client = "0.31.15"
 claxon = "0.4.3"
 futures-util = "0.3.34"
 jiff = "0.2.46"
-nix = { version = "0.31.3", features = ["signal", "user"] }
+nix = { version = "0.32.0", features = ["signal", "user"] }
 psst-client = { path = "../psst-client" }
 psst-config = { path = "../psst-config" }
 psst-engine-proto = { path = "../psst-engine-proto" }
