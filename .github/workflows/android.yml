@@ -89,7 +89,7 @@ jobs:
           fi
           echo "name=$version" >> "$GITHUB_OUTPUT"
           echo "code=$code" >> "$GITHUB_OUTPUT"
-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       # The SDK and NDK are unfree, so cache.nixos.org has neither and the shell would build them on
       # every run: 690 MB from Google, then 2 min 14 s (on a fast machine) to unpack and patch the
       # 2.2 GB NDK. Importing main's export of them took 53 s, from 0.9 GB of cache whose key only
