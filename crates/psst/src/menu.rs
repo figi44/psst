@@ -2,7 +2,7 @@
 
 use std::{io, path::Path, time::Duration};
 
-use jiff::{Span, Timestamp, Zoned};
+use jiff::{Span, Timestamp, ZonedDateTime};
 use psst_client::api::{ApiCallError, ApiClient, Method};
 use psst_proto::{
     DeviceId,
@@ -85,8 +85,8 @@ async fn history(api: &ApiClient, device: &str) -> Result<Vec<HistoryRow>, Strin
 
 /// When a dictation was said, as the history shows it: the time today, the day and time within
 /// the week, else the date.
-pub fn when(at: Timestamp, now: &Zoned) -> String {
-    let at = at.to_zoned(now.time_zone().clone());
+pub fn when(at: Timestamp, now: &ZonedDateTime) -> String {
+    let at = at.to_zoned_datetime(now.time_zone().clone());
     let week_ago = now.date().checked_sub(Span::new().days(6)).unwrap_or(now.date());
     if at.date() == now.date() {
         at.strftime("%H:%M").to_string()
@@ -266,7 +266,7 @@ mod tests {
 
     #[test]
     fn when_says_the_time_today_the_day_this_week_and_else_the_date() {
-        let now = "2026-11-10T15:30:00Z".parse::<Timestamp>().unwrap().to_zoned(TimeZone::UTC);
+        let now = "2026-11-10T15:30:00Z".parse::<Timestamp>().unwrap().to_zoned_datetime(TimeZone::UTC);
         let at = |ts: &str| when(ts.parse().unwrap(), &now);
         assert_eq!(at("2026-11-10T08:05:00Z"), "08:05");
         assert_eq!(at("2026-11-09T23:59:00Z"), "Mon 23:59");

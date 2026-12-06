@@ -378,7 +378,7 @@ async fn page(state: &AppRef, viewer: &Viewer, error: Option<String>) -> Respons
 }
 
 fn view(run: &Run, tz: &TimeZone) -> Value {
-    let time = run.at.to_zoned(tz.clone()).strftime("%H:%M:%S").to_string();
+    let time = run.at.to_zoned_datetime(tz.clone()).strftime("%H:%M:%S").to_string();
     let tier = TIERS.iter().find(|(id, _)| *id == run.tier).map_or(run.tier.as_str(), |(_, label)| label);
     let effort = EFFORTS.iter().find(|(id, _)| *id == run.effort).map_or(run.effort.as_str(), |(_, label)| label);
     let base = context! {

@@ -5,7 +5,7 @@ use std::{
     time::Duration,
 };
 
-use jiff::{Timestamp, Zoned};
+use jiff::{Timestamp, ZonedDateTime};
 use psst_client::{
     AudioCodec, AudioFrame, Client, ClientError, FRAME_BUFFER, FrameSender, Hello, OpusSettings, Outdated, Session,
     SessionEvent, StartOpts, TrySendError,
@@ -1263,7 +1263,7 @@ impl Core {
     }
 
     fn menu_spec(&self) -> MenuSpec {
-        let now = Zoned::now();
+        let now = ZonedDateTime::now();
         let saved: Vec<Retained> = (self.store.list().into_iter().rev())
             .filter(|r| r.meta.state != RecState::Recording && !self.foreground(r.id))
             .collect();

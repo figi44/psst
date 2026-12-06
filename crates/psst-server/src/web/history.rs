@@ -221,18 +221,18 @@ fn ago(at: Timestamp, now: Timestamp, tz: &TimeZone) -> String {
     match minutes {
         ..1 => "just now".into(),
         1..60 => format!("{minutes} min ago"),
-        _ => at.to_zoned(tz.clone()).strftime("%H:%M").to_string(),
+        _ => at.to_zoned_datetime(tz.clone()).strftime("%H:%M").to_string(),
     }
 }
 
 fn day(at: Timestamp, now: Timestamp, tz: &TimeZone) -> String {
-    let (date, today) = (at.to_zoned(tz.clone()).date(), now.to_zoned(tz.clone()).date());
+    let (date, today) = (at.to_zoned_datetime(tz.clone()).date(), now.to_zoned_datetime(tz.clone()).date());
     if date == today {
         "Today".into()
     } else if today.yesterday().ok() == Some(date) {
         "Yesterday".into()
     } else {
-        at.to_zoned(tz.clone()).strftime("%A %-d %B").to_string()
+        at.to_zoned_datetime(tz.clone()).strftime("%A %-d %B").to_string()
     }
 }
 

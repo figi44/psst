@@ -263,7 +263,7 @@ fn seen(device: &Device, now: Timestamp, tz: &TimeZone) -> String {
         ..1 => "Seen just now".into(),
         1..60 => format!("Seen {minutes} min ago"),
         60..1440 => format!("Seen {} h ago", minutes / 60),
-        _ => format!("Seen {}", at.to_zoned(tz.clone()).strftime("%-d %B")),
+        _ => format!("Seen {}", at.to_zoned_datetime(tz.clone()).strftime("%-d %B")),
     }
 }
 
