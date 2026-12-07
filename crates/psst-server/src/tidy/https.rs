@@ -45,7 +45,11 @@ impl fmt::Debug for Https {
 impl Https {
     pub fn new() -> Https {
         let roots = RootCertStore { roots: webpki_roots::TLS_SERVER_ROOTS.to_vec() };
-        let config = ClientConfig::builder_with_provider(Arc::new(ring::default_provider()))
+        // rustls deprecated ring for lacking post-quantum key exchange; the only alternative,
+        // aws-lc-rs, builds a large C library with cmake, which isn't worth it for OpenAI calls.
+        #[allow(deprecated)]
+        let provider = ring::default_provider();
+        let config = ClientConfig::builder_with_provider(Arc::new(provider))
             .with_safe_default_protocol_versions()
             .expect("ring supports TLS 1.2 and 1.3")
             .with_root_certificates(roots)
