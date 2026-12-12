@@ -16,7 +16,7 @@ futures-util = "0.3.34"
 http-body-util = "0.1.5"
 hyper = { version = "1.13.1", features = ["client", "http1", "server"] }
 hyper-util = { version = "0.1.21", features = ["tokio"] }
-jiff = "1.1.0"
+jiff = "1.1.1"
 minijinja = { version = "3.1.0", features = ["serde", "urlencode"] }
 nix = { version = "0.32.0", features = ["user", "signal", "process", "fs", "hostname", "resource"] }
 opusic-c = { version = "1.6.1", default-features = false }
