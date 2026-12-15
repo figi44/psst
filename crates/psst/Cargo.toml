@@ -23,7 +23,7 @@ rustix = { version = "1.1.6", features = ["event"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.157"
 thiserror = "2.0.21"
-tokio = { version = "1.54.1", features = ["rt", "net", "sync", "time", "macros", "signal", "fs", "io-util"] }
+tokio = { version = "1.54.2", features = ["rt", "net", "sync", "time", "macros", "signal", "fs", "io-util"] }
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "env-filter", "ansi", "tracing-log"] }
 uuid = { version = "1.29.3", features = ["v4", "serde"] }
@@ -32,4 +32,4 @@ zbus = { version = "6.6.0", default-features = false, features = ["proxy", "toki
 [dev-dependencies]
 psst-testkit = { path = "../psst-testkit" }
 tempfile = "3.27.0"
-tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time", "test-util"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "time", "test-util"] }
