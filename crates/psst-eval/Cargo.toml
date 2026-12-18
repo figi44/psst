@@ -18,7 +18,7 @@ psst-engine-proto = { version = "0.1.0", path = "../psst-engine-proto" }
 psst-pipeline = { version = "0.1.0", path = "../psst-pipeline" }
 psst-proto = { version = "0.1.0", path = "../psst-proto" }
 psst-server = { version = "0.1.0", path = "../psst-server" }
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 tempfile = "3.27.0"
 tokio = { version = "1.54.2", features = ["rt-multi-thread", "time", "macros"] }
