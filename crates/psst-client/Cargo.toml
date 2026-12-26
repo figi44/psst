@@ -24,4 +24,4 @@ tracing = "0.1.45"
 psst-testkit = { path = "../psst-testkit" }
 tempfile = "3.27.0"
 tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "time", "net", "io-util", "test-util"] }
-uuid = { version = "1.29.3", features = ["v4"] }
+uuid = { version = "1.30.0", features = ["v4"] }

@@ -24,4 +24,4 @@ tempfile = "3.27.0"
 tokio = { version = "1.55.0", features = ["rt-multi-thread", "time", "macros"] }
 tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt", "env-filter", "ansi"] }
 unicode-normalization = "0.1.26"
-uuid = { version = "1.29.3", features = ["v4"] }
+uuid = { version = "1.30.0", features = ["v4"] }

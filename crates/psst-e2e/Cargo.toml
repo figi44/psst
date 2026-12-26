@@ -30,7 +30,7 @@ rusqlite = "0.44.0"
 tempfile = "3.27.0"
 tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "net", "time", "io-util"] }
 tokio-tungstenite = "0.30.0"
-uuid = { version = "1.29.3", features = ["v4"] }
+uuid = { version = "1.30.0", features = ["v4"] }
 
 [[bin]]
 name = "psst-server-e2e"
