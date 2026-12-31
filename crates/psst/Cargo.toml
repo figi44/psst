@@ -18,11 +18,11 @@ psst-config = { version = "0.1.0", path = "../psst-config" }
 psst-proto = { version = "0.1.0", path = "../psst-proto" }
 psst-wayland = { version = "0.1.0", path = "../psst-wayland" }
 rtrb = "0.4.1"
-rubato = "5.1.1"
+rubato = "5.2.0"
 rustix = { version = "1.1.7", features = ["event"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
-thiserror = "2.0.24"
+thiserror = "2.0.26"
 tokio = { version = "1.55.1", features = ["rt", "net", "sync", "time", "macros", "signal", "fs", "io-util"] }
 tracing = "0.1.45"
 tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt", "env-filter", "ansi", "tracing-log"] }
