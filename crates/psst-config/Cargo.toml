@@ -11,7 +11,7 @@ publish.workspace = true
 psst-proto = { version = "0.1.0", path = "../psst-proto" }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
-thiserror = "2.0.26"
+thiserror = "2.0.27"
 toml = "1.2.3"
 
 [dev-dependencies]
